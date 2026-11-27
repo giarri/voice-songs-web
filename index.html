@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceSongs - Lullabies and songs in the voice your baby knows best</title>
+<meta name="description" content="Record a few minutes of your voice. VoiceSongs turns lullabies, nursery rhymes and songs into versions sung like you - or like Grandma. Join the waitlist.">
+<style>
+  :root{
+    --bg:#0e1630; --bg2:#17224a; --card:#1b2755; --ink:#f5f1ea; --muted:#b9c0dc;
+    --accent:#ffd27a; --accent-ink:#2a2208; --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); line-height:1.6;
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans","Noto Sans Arabic","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#2a3a7c 0%,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));
+    background-attachment:fixed;
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+  .logo{font-weight:700;letter-spacing:.3px;font-size:1.15rem}
+  .logo span{color:var(--accent)}
+  .lang{display:flex;gap:6px;flex-wrap:wrap}
+  .lang button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .hero{padding:48px 0 36px;text-align:center}
+  .moon{font-size:3rem;filter:drop-shadow(0 0 18px rgba(255,210,122,.5))}
+  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:12px 0 14px}
+  .sub{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 auto 26px}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;
+       padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1.05rem}
+  .btn:hover{filter:brightness(1.05)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-inline-start:10px}
+  .small{font-size:.9rem;color:var(--muted);margin-top:12px}
+  section{padding:38px 0}
+  h2{font-size:1.6rem;margin:0 0 6px;text-align:center}
+  .lead{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 26px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{margin:6px 0 6px;font-size:1.1rem}
+  .card p{margin:0;color:var(--muted)}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .demo audio{width:100%;margin-top:10px}
+  .tag{display:inline-block;font-size:.78rem;color:var(--accent);border:1px solid rgba(255,210,122,.4);border-radius:999px;padding:2px 10px}
+  .missing{display:none;color:var(--muted);font-size:.9rem;margin-top:8px}
+  .price{text-align:center}
+  .price .big{font-size:2.6rem;font-weight:800;color:var(--accent)}
+  .price ul{list-style:none;padding:0;margin:14px auto;max-width:420px;text-align:start}
+  .price li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .price li::before{content:"\2713\00a0";color:var(--accent)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:10px 0 0}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line)}
+  #devbanner{display:none;background:#5b2b2b;color:#fff;text-align:center;padding:8px;font-size:.9rem}
+  [dir="rtl"] .btn.ghost{margin-inline-start:10px}
+</style>
+</head>
+<body>
+<div id="devbanner">Waitlist form not connected yet: set WAITLIST_URL in this file (see the CONFIG section at the bottom).</div>
+<div class="wrap">
+  <header>
+    <div class="logo">Voice<span>Songs</span></div>
+    <nav class="lang" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="it">IT</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="zh">中文</button>
+      <button data-lang="ar">العربية</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="moon" aria-hidden="true">&#127769;</div>
+      <h1 data-i18n="h1"></h1>
+      <p class="sub" data-i18n="sub"></p>
+      <a class="btn cta" href="#" data-i18n="cta"></a>
+      <a class="btn ghost" href="#demo" data-i18n="hear"></a>
+      <p class="small" data-i18n="early"></p>
+      <p class="small consent"><span data-i18n="consent"></span> <a class="privlink" href="privacy.html" data-i18n="priv_link"></a></p>
+    </section>
+
+    <section id="how">
+      <h2 data-i18n="how_t"></h2>
+      <div class="grid">
+        <div class="card"><span class="num">1</span><h3 data-i18n="s1_t"></h3><p data-i18n="s1_p"></p></div>
+        <div class="card"><span class="num">2</span><h3 data-i18n="s2_t"></h3><p data-i18n="s2_p"></p></div>
+        <div class="card"><span class="num">3</span><h3 data-i18n="s3_t"></h3><p data-i18n="s3_p"></p></div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo">
+      <h2 data-i18n="demo_t"></h2>
+      <p class="lead" data-i18n="demo_p"></p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag" data-i18n="demo_tag"></span>
+          <h3 data-i18n="demo_dad"></h3>
+          <audio controls preload="none" src="audio/dad.mp3" data-demo></audio>
+          <p class="missing" data-i18n="demo_missing"></p>
+        </div>
+        <div class="card">
+          <span class="tag" data-i18n="demo_tag"></span>
+          <h3 data-i18n="demo_mom"></h3>
+          <audio controls preload="none" src="audio/mom.mp3" data-demo></audio>
+          <p class="missing" data-i18n="demo_missing"></p>
+        </div>
+      </div>
+      <p class="small" style="text-align:center" data-i18n="demo_note"></p>
+    </section>
+
+    <section id="why">
+      <h2 data-i18n="why_t"></h2>
+      <div class="grid">
+        <div class="card"><h3 data-i18n="w1_t"></h3><p data-i18n="w1_p"></p></div>
+        <div class="card"><h3 data-i18n="w2_t"></h3><p data-i18n="w2_p"></p></div>
+        <div class="card"><h3 data-i18n="w3_t"></h3><p data-i18n="w3_p"></p></div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2 data-i18n="pv_t"></h2>
+      <p class="lead" data-i18n="pv_lead"></p>
+      <div class="grid">
+        <div class="card"><p data-i18n="pv1"></p></div>
+        <div class="card"><p data-i18n="pv2"></p></div>
+        <div class="card"><p data-i18n="pv3"></p></div>
+      </div>
+    </section>
+
+    <section id="price" class="price">
+      <h2 data-i18n="pr_t"></h2>
+      <div class="big" data-i18n="pr_big"></div>
+      <p class="lead" data-i18n="pr_note"></p>
+      <ul>
+        <li data-i18n="pr1"></li>
+        <li data-i18n="pr2"></li>
+        <li data-i18n="pr3"></li>
+        <li data-i18n="pr4"></li>
+      </ul>
+      <a class="btn cta" href="#" data-i18n="cta"></a>
+      <p class="small" data-i18n="early"></p>
+      <p class="small consent"><span data-i18n="consent"></span> <a class="privlink" href="privacy.html" data-i18n="priv_link"></a></p>
+    </section>
+
+    <section id="faq">
+      <h2 data-i18n="faq_t"></h2>
+      <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+      <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+      <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+      <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+      <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="foot1"></p>
+    <p data-i18n="foot2"></p>
+    <p><a class="privlink" href="privacy.html" data-i18n="priv_link"></a></p>
+  </footer>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+// 1) Create a free form (e.g. Tally or Google Forms) that collects ONLY an email address,
+//    then paste its public link here:
+const WAITLIST_URL = "https://tally.so/r/RGE2a9";
+/* ================================ */
+
+const T = {
+en:{
+ h1:"Lullabies and songs in the voice your baby knows best.",
+ sub:"Record a few minutes of your voice. We turn lullabies, nursery rhymes and songs into versions sung like you - or like Grandma - anytime, anywhere.",
+ cta:"Join the waitlist", hear:"Hear a demo",
+ early:"Early members get their first 3 months at half price.",
+ how_t:"How it works",
+ s1_t:"Record", s1_p:"Read a short text for about 10 minutes. No singing skills needed.",
+ s2_t:"We create your voice", s2_p:"We build a private voice model that only you can use.",
+ s3_t:"Choose a song", s3_p:"Pick a lullaby, nursery rhyme or song and hear it sung in your voice, ready whenever you need it.",
+ demo_t:"Hear it for yourself",
+ demo_p:"Same melody, two real voices. These are our founders - recorded for a few minutes, then turned into a sung lullaby. The same works for nursery rhymes and any kids' song.",
+ demo_tag:"Demo", demo_dad:"Dad's voice", demo_mom:"Mom's voice",
+ demo_missing:"Demo audio coming soon.",
+ demo_note:"Voices are AI-generated from recordings made with the speakers' consent. Melody: traditional (public domain).",
+ why_t:"Why parents will love it",
+ w1_t:"A voice they trust", w1_p:"Babies calm down faster to familiar voices. Now that voice can be there even when you can't.",
+ w2_t:"Grandparents far away", w2_p:"Let grandma sing goodnight from another continent, every night.",
+ w3_t:"A keepsake", w3_p:"Keep your voice singing to your child for years to come.",
+ pv_t:"Your voice stays yours",
+ pv_lead:"A voice is personal data. This is what we commit to:",
+ pv1:"We only use your voice to make your songs.",
+ pv2:"You can delete your voice and all your data at any time.",
+ pv3:"We never sell or share your voice with anyone.",
+ pr_t:"Planned price", pr_big:"from $8.99 / month",
+ pr_note:"Planned price, not final. Prices may vary by country.",
+ pr1:"Your own voice model, included", pr2:"New songs every month", pr3:"Share with family members", pr4:"Cancel anytime",
+ faq_t:"Questions",
+ q1:"Do I need to sing?", a1:"No. You read a short text. The singing comes from the melody we choose, with your voice.",
+ q2:"Which languages?", a2:"English, Italian, Spanish and Mandarin first, with Arabic planned next.",
+ q3:"Is this available now?", a3:"Not yet. Join the waitlist and we will write to you when it opens.",
+ q4:"What happens to my recording?", a4:"It is used only to create your voice model, and you can delete it any time.",
+ q5:"Can I use someone else's voice?", a5:"Only with their clear permission. Voices of people who did not agree can never be used.",
+ foot1:"VoiceSongs is in development. This page collects email addresses for a waitlist only.",
+ foot2:"AI-generated voices. Not a medical product.",
+ consent:"By joining you agree to receive emails about the VoiceSongs launch. Read our", priv_link:"Privacy Policy"
+},
+it:{
+ h1:"Ninne nanne, filastrocche e canzoni con la voce che il tuo bambino conosce meglio.",
+ sub:"Registra qualche minuto della tua voce. Trasformiamo ninne nanne, filastrocche e canzoni in versioni cantate come te - o come la nonna - sempre e ovunque.",
+ cta:"Iscriviti alla lista d'attesa", hear:"Ascolta una demo",
+ early:"I primi iscritti avranno i primi 3 mesi a metà prezzo.",
+ how_t:"Come funziona",
+ s1_t:"Registra", s1_p:"Leggi un breve testo per circa 10 minuti. Non serve saper cantare.",
+ s2_t:"Creiamo la tua voce", s2_p:"Costruiamo un modello vocale privato che solo tu puoi usare.",
+ s3_t:"Scegli una canzone", s3_p:"Scegli una ninna nanna, una filastrocca o una canzone e ascoltala cantata con la tua voce, pronta quando serve.",
+ demo_t:"Ascoltala tu stesso",
+ demo_p:"Stessa melodia, due voci vere. Sono i nostri fondatori: registrati per pochi minuti e trasformati in una ninna nanna cantata. Lo stesso vale per filastrocche e canzoni per bambini.",
+ demo_tag:"Demo", demo_dad:"La voce di papà", demo_mom:"La voce di mamma",
+ demo_missing:"Audio demo in arrivo.",
+ demo_note:"Voci generate con AI da registrazioni fatte con il consenso delle persone. Melodia tradizionale (pubblico dominio).",
+ why_t:"Perché piacerà ai genitori",
+ w1_t:"Una voce di cui si fidano", w1_p:"I neonati si calmano più in fretta con voci familiari. Ora quella voce può esserci anche quando tu non ci sei.",
+ w2_t:"Nonni lontani", w2_p:"Fai cantare la buonanotte alla nonna da un altro continente, ogni sera.",
+ w3_t:"Un ricordo", w3_p:"Conserva la tua voce che canta a tuo figlio per molti anni.",
+ pv_t:"La tua voce resta tua",
+ pv_lead:"La voce è un dato personale. Ecco il nostro impegno:",
+ pv1:"Usiamo la tua voce solo per creare le tue canzoni.",
+ pv2:"Puoi cancellare la tua voce e tutti i tuoi dati in qualsiasi momento.",
+ pv3:"Non vendiamo né condividiamo la tua voce con nessuno.",
+ pr_t:"Prezzo previsto", pr_big:"da 8,99 $ / mese",
+ pr_note:"Prezzo previsto, non definitivo. Può variare da Paese a Paese.",
+ pr1:"Il tuo modello vocale incluso", pr2:"Nuove canzoni ogni mese", pr3:"Condividi con la famiglia", pr4:"Disdici quando vuoi",
+ faq_t:"Domande",
+ q1:"Devo saper cantare?", a1:"No. Leggi un breve testo. Il canto viene dalla melodia che scegliamo, con la tua voce.",
+ q2:"Quali lingue?", a2:"Prima inglese, italiano, spagnolo e mandarino, poi arabo.",
+ q3:"È già disponibile?", a3:"Non ancora. Iscriviti alla lista d'attesa e ti scriveremo quando apre.",
+ q4:"Che fine fa la mia registrazione?", a4:"Serve solo a creare il tuo modello vocale e puoi cancellarla quando vuoi.",
+ q5:"Posso usare la voce di un'altra persona?", a5:"Solo con il suo consenso chiaro. Le voci di chi non ha acconsentito non si possono mai usare.",
+ foot1:"VoiceSongs è in sviluppo. Questa pagina raccoglie solo indirizzi email per la lista d'attesa.",
+ foot2:"Voci generate con AI. Non è un prodotto medico.",
+ consent:"Iscrivendoti accetti di ricevere email sul lancio di VoiceSongs. Leggi la nostra", priv_link:"Informativa privacy"
+},
+es:{
+ h1:"Canciones de cuna, rimas y canciones con la voz que tu bebé conoce mejor.",
+ sub:"Graba unos minutos de tu voz. Convertimos canciones de cuna, rimas infantiles y canciones en versiones cantadas como tú - o como tu abuela - cuando y donde quieras.",
+ cta:"Apúntate a la lista de espera", hear:"Escucha una demo",
+ early:"Los primeros inscritos tendrán sus primeros 3 meses a mitad de precio.",
+ how_t:"Cómo funciona",
+ s1_t:"Graba", s1_p:"Lee un texto corto durante unos 10 minutos. No hace falta saber cantar.",
+ s2_t:"Creamos tu voz", s2_p:"Construimos un modelo de voz privado que solo tú puedes usar.",
+ s3_t:"Elige una canción", s3_p:"Elige una canción de cuna, una rima o una canción y escúchala cantada con tu voz, lista cuando la necesites.",
+ demo_t:"Compruébalo tú mismo",
+ demo_p:"La misma melodía, dos voces reales. Son nuestros fundadores: grabados unos minutos y convertidos en una canción de cuna cantada. Lo mismo vale para rimas y canciones infantiles.",
+ demo_tag:"Demo", demo_dad:"La voz de papá", demo_mom:"La voz de mamá",
+ demo_missing:"Audio de demostración próximamente.",
+ demo_note:"Voces generadas con IA a partir de grabaciones hechas con el consentimiento de las personas. Melodía tradicional (dominio público).",
+ why_t:"Por qué les encantará a los padres",
+ w1_t:"Una voz de confianza", w1_p:"Los bebés se calman más rápido con voces familiares. Ahora esa voz puede estar presente incluso cuando tú no puedes.",
+ w2_t:"Abuelos lejanos", w2_p:"Deja que la abuela cante las buenas noches desde otro continente, cada noche.",
+ w3_t:"Un recuerdo", w3_p:"Conserva tu voz cantándole a tu hijo durante muchos años.",
+ pv_t:"Tu voz sigue siendo tuya",
+ pv_lead:"La voz es un dato personal. Este es nuestro compromiso:",
+ pv1:"Usamos tu voz solo para crear tus canciones.",
+ pv2:"Puedes borrar tu voz y todos tus datos en cualquier momento.",
+ pv3:"Nunca vendemos ni compartimos tu voz con nadie.",
+ pr_t:"Precio previsto", pr_big:"desde 8,99 $ / mes",
+ pr_note:"Precio previsto, no definitivo. Puede variar según el país.",
+ pr1:"Tu propio modelo de voz incluido", pr2:"Canciones nuevas cada mes", pr3:"Comparte con la familia", pr4:"Cancela cuando quieras",
+ faq_t:"Preguntas",
+ q1:"¿Tengo que saber cantar?", a1:"No. Lees un texto corto. El canto viene de la melodía que elegimos, con tu voz.",
+ q2:"¿Qué idiomas?", a2:"Primero inglés, italiano, español y mandarín; después, árabe.",
+ q3:"¿Ya está disponible?", a3:"Todavía no. Apúntate a la lista de espera y te escribiremos cuando abra.",
+ q4:"¿Qué pasa con mi grabación?", a4:"Solo sirve para crear tu modelo de voz y puedes borrarla cuando quieras.",
+ q5:"¿Puedo usar la voz de otra persona?", a5:"Solo con su permiso claro. Las voces de quienes no han dado su consentimiento no se pueden usar nunca.",
+ foot1:"VoiceSongs está en desarrollo. Esta página solo recoge correos electrónicos para la lista de espera.",
+ foot2:"Voces generadas con IA. No es un producto médico.",
+ consent:"Al apuntarte aceptas recibir correos sobre el lanzamiento de VoiceSongs. Lee nuestra", priv_link:"Política de privacidad"
+},
+zh:{
+ h1:"用宝宝最熟悉的声音唱摇篮曲、儿歌和歌曲。",
+ sub:"录下几分钟你的声音，我们把摇篮曲、儿歌和歌曲变成像你一样唱的版本，也可以是奶奶的声音，随时随地。",
+ cta:"加入等候名单", hear:"试听示例",
+ early:"早期成员前 3 个月半价。",
+ how_t:"如何使用",
+ s1_t:"录音", s1_p:"朗读一小段文字，大约 10 分钟。不需要会唱歌。",
+ s2_t:"生成你的声音", s2_p:"我们为你建立一个只有你能使用的私人声音模型。",
+ s3_t:"选择歌曲", s3_p:"挑一首摇篮曲、儿歌或歌曲，听它用你的声音唱出来，随时播放。",
+ demo_t:"亲自听听看",
+ demo_p:"同一段旋律，两个真实的声音。他们是我们的创始人，只录了几分钟，就变成了一首演唱的摇篮曲。儿歌和其他童谣同样可以。",
+ demo_tag:"示例", demo_dad:"爸爸的声音", demo_mom:"妈妈的声音",
+ demo_missing:"示例音频即将上线。",
+ demo_note:"声音由 AI 根据经本人同意的录音生成。旋律为传统曲调（公有领域）。",
+ why_t:"为什么家长会喜欢",
+ w1_t:"信赖的声音", w1_p:"宝宝听到熟悉的声音会更快安静下来。即使你不在身边，这个声音也在。",
+ w2_t:"远方的祖父母", w2_p:"让奶奶每晚从另一个大洲为宝宝唱晚安。",
+ w3_t:"珍贵的纪念", w3_p:"让你的声音多年陪伴孩子。",
+ pv_t:"你的声音只属于你",
+ pv_lead:"声音是个人数据。我们承诺：",
+ pv1:"我们只用你的声音来制作你的歌曲。",
+ pv2:"你可以随时删除你的声音和全部数据。",
+ pv3:"我们绝不出售或与任何人分享你的声音。",
+ pr_t:"预计价格", pr_big:"每月 8.99 美元起",
+ pr_note:"预计价格，非最终定价，各国可能不同。",
+ pr1:"包含你专属的声音模型", pr2:"每月新歌", pr3:"可与家人共享", pr4:"随时取消",
+ faq_t:"常见问题",
+ q1:"我需要会唱歌吗？", a1:"不需要。你只需朗读一小段文字，歌曲的旋律由我们选择，再配上你的声音。",
+ q2:"支持哪些语言？", a2:"先支持英语、意大利语、西班牙语和普通话，之后计划增加阿拉伯语。",
+ q3:"现在可以使用吗？", a3:"还不行。加入等候名单，开放时我们会通知你。",
+ q4:"我的录音会怎样处理？", a4:"仅用于创建你的声音模型，你可以随时删除。",
+ q5:"可以使用别人的声音吗？", a5:"只有在对方明确同意的情况下。未同意者的声音绝不能使用。",
+ foot1:"VoiceSongs 正在开发中。本页面仅收集等候名单的电子邮箱。",
+ foot2:"AI 生成的声音。不是医疗产品。",
+ consent:"加入即表示你同意接收有关 VoiceSongs 发布的邮件。请阅读我们的", priv_link:"隐私政策"
+},
+ar:{
+ h1:"تهويدات وأناشيد وأغانٍ بالصوت الذي يعرفه طفلك أكثر.",
+ sub:"سجّل بضع دقائق من صوتك، ونحوّل التهويدات وأناشيد الأطفال والأغاني إلى نسخ تُغنّى بصوتك أو بصوت الجدة، في أي وقت وأي مكان.",
+ cta:"انضم إلى قائمة الانتظار", hear:"استمع إلى نموذج",
+ early:"الأعضاء الأوائل يحصلون على أول 3 أشهر بنصف السعر.",
+ how_t:"كيف يعمل",
+ s1_t:"سجّل", s1_p:"اقرأ نصاً قصيراً لمدة 10 دقائق تقريباً. لا حاجة لمهارة في الغناء.",
+ s2_t:"ننشئ صوتك", s2_p:"نبني نموذج صوت خاصاً بك لا يستخدمه أحد غيرك.",
+ s3_t:"اختر أغنية", s3_p:"اختر تهويدة أو نشيدًا أو أغنية واستمع إليها بصوتك، جاهزة متى احتجتها.",
+ demo_t:"استمع بنفسك",
+ demo_p:"اللحن نفسه بصوتين حقيقيين. هما مؤسسا المشروع: سُجّلا لبضع دقائق ثم تحوّلا إلى تهويدة مغناة. وينطبق الأمر نفسه على أناشيد الأطفال وأغانيهم.",
+ demo_tag:"نموذج", demo_dad:"صوت الأب", demo_mom:"صوت الأم",
+ demo_missing:"المقطع التجريبي قريباً.",
+ demo_note:"الأصوات مُنشأة بالذكاء الاصطناعي من تسجيلات تمت بموافقة أصحابها. اللحن تقليدي (ملك عام).",
+ why_t:"لماذا سيحبها الآباء",
+ w1_t:"صوت يثقون به", w1_p:"يهدأ الرضّع أسرع مع الأصوات المألوفة. والآن يمكن لهذا الصوت أن يكون موجوداً حتى حين لا تكون موجوداً.",
+ w2_t:"أجداد بعيدون", w2_p:"دع الجدة تغنّي تصبح على خير من قارة أخرى كل ليلة.",
+ w3_t:"ذكرى", w3_p:"احتفظ بصوتك وهو يغنّي لطفلك لسنوات طويلة.",
+ pv_t:"صوتك يبقى لك",
+ pv_lead:"الصوت بيانات شخصية. هذا ما نلتزم به:",
+ pv1:"نستخدم صوتك فقط لإنشاء أغانيك.",
+ pv2:"يمكنك حذف صوتك وكل بياناتك في أي وقت.",
+ pv3:"لا نبيع صوتك ولا نشاركه مع أحد.",
+ pr_t:"السعر المتوقع", pr_big:"ابتداءً من 8.99 دولار شهرياً",
+ pr_note:"سعر متوقع وغير نهائي، وقد يختلف من بلد لآخر.",
+ pr1:"نموذج صوتك الخاص مشمول", pr2:"أغانٍ جديدة كل شهر", pr3:"شارك مع العائلة", pr4:"ألغِ في أي وقت",
+ faq_t:"أسئلة",
+ q1:"هل يجب أن أغنّي؟", a1:"لا. تقرأ نصاً قصيراً، والغناء يأتي من اللحن الذي نختاره بصوتك.",
+ q2:"ما اللغات؟", a2:"الإنجليزية والإيطالية والإسبانية والصينية (الماندرين) أولاً، ثم العربية.",
+ q3:"هل هي متاحة الآن؟", a3:"ليس بعد. انضم إلى قائمة الانتظار وسنراسلك عند الإطلاق.",
+ q4:"ماذا يحدث لتسجيلي؟", a4:"يُستخدم فقط لإنشاء نموذج صوتك، ويمكنك حذفه في أي وقت.",
+ q5:"هل يمكنني استخدام صوت شخص آخر؟", a5:"فقط بموافقته الصريحة. لا يجوز أبداً استخدام صوت من لم يوافق.",
+ foot1:"VoiceSongs قيد التطوير. تجمع هذه الصفحة عناوين البريد الإلكتروني لقائمة الانتظار فقط.",
+ foot2:"أصوات مُنشأة بالذكاء الاصطناعي. ليست منتجاً طبياً.",
+ consent:"بالانضمام، توافق على تلقي رسائل بريد إلكتروني حول إطلاق VoiceSongs. اطّلع على", priv_link:"سياسة الخصوصية"
+}};
+
+function setLang(l){
+  if(!T[l]) l = "en";
+  const d = T[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = d[el.dataset.i18n] || ""; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll("a.privlink").forEach(a => { a.href = "privacy.html?lang=" + l; });
+  document.title = "VoiceSongs - " + d.h1;
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const nav = (navigator.language || "en").slice(0,2).toLowerCase();
+const qs = new URLSearchParams(location.search);
+const qlang = (qs.get("lang") || "").toLowerCase();
+setLang(["en","it","es","zh","ar"].includes(qlang) ? qlang : (["it","es","zh","ar"].includes(nav) ? nav : "en"));
+
+// Waitlist links
+document.querySelectorAll(".cta").forEach(a => {
+  if (WAITLIST_URL) {
+    // Passa lingua e sorgente al modulo Tally (campi nascosti "lang" e "src") per misurare i canali
+    const u = new URL(WAITLIST_URL);
+    u.searchParams.set("lang", document.documentElement.lang || "en");
+    u.searchParams.set("src", qs.get("src") || qs.get("utm_source") || "direct");
+    a.href = u.toString(); a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => { const v = new URL(WAITLIST_URL); v.searchParams.set("lang", document.documentElement.lang || "en"); v.searchParams.set("src", qs.get("src") || qs.get("utm_source") || "direct"); a.href = v.toString(); });
+  }
+  else { a.addEventListener("click", e => { e.preventDefault(); document.getElementById("devbanner").style.display = "block"; window.scrollTo({top:0,behavior:"smooth"}); }); }
+});
+
+// Hide player and show message if a demo file is missing
+document.querySelectorAll("audio[data-demo]").forEach(a => {
+  a.addEventListener("error", () => { a.style.display = "none"; const m = a.parentElement.querySelector(".missing"); if (m) m.style.display = "block"; }, true);
+});
+</script>
+</body>
+</html>

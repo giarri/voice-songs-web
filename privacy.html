@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VoiceSongs - Privacy Policy</title>
+<style>
+  :root{--bg:#0e1630;--bg2:#17224a;--card:#1b2755;--ink:#f5f1ea;--muted:#b9c0dc;--accent:#ffd27a;--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);line-height:1.65;
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans","Noto Sans Arabic","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));background-attachment:fixed}
+  a{color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+  .logo{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .logo span{color:var(--accent)}
+  .lang{display:flex;gap:6px;flex-wrap:wrap}
+  .lang button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  h1{font-size:1.9rem;margin:18px 0 6px}
+  h2{font-size:1.15rem;margin:26px 0 6px;color:var(--accent)}
+  p,li{color:var(--muted)}
+  ul{padding-inline-start:20px}
+  .upd{font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html" id="home">Voice<span>Songs</span></a>
+    <nav class="lang" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="it">IT</button><button data-lang="es">ES</button><button data-lang="zh">中文</button><button data-lang="ar">العربية</button>
+    </nav>
+  </header>
+  <main id="content"></main>
+</div>
+<script>
+// ===== CONFIG: completare prima della pubblicita' =====
+const CONTACT_EMAIL = "voicesongs@proton.me";
+const CONTROLLER_NAME = "Pietro Aldo Arriciati";
+const CONTROLLER_ADDRESS = "Via Puccini 60, 20099 Sesto San Giovanni (Italia) - P. IVA 14726910962";
+const UPDATED = "2026-10-06";
+
+const P = {
+en:{title:"Privacy Policy", upd:"Last updated", back:"Back to home",
+ s:[
+ ["Who we are","VoiceSongs is an early-stage project run by {C} (data controller). Contact: {E}."],
+ ["What data we collect","Only what you give us through the waitlist form: your email address, the language of the page you used and the channel you came from (for example a social post), so we can tell which channels work. We do not collect voice recordings at this stage, and we do not knowingly collect data about children."],
+ ["Why and on what legal basis","To email you when VoiceSongs opens and to understand which languages and channels attract interest. The legal basis is your consent (GDPR Art. 6(1)(a)). You can withdraw it at any time; this does not affect what was done before."],
+ ["Who receives your data","Service providers that run the form and the website: Tally (waitlist form) and Netlify (website hosting), which may process data outside the EU under standard safeguards. We do not sell your data and we do not share it for advertising."],
+ ["How long we keep it","Until you ask us to delete it, or until 12 months after the product launches, whichever is first. If the project is abandoned, the list is deleted."],
+ ["Your rights","You can ask us to access, correct or delete your data, to restrict or object to processing, to receive a copy, and to withdraw your consent, by writing to {E}. You can also complain to your national data protection authority (in Italy: the Garante per la protezione dei dati personali)."],
+ ["Cookies","This website does not use tracking cookies or advertising pixels. The form provider may use technical cookies needed to show and submit the form."],
+ ["Age","The waitlist is for adults (18+)."],
+ ["Voice data in the future","When the service opens, we will ask for recordings of your voice. A voice used to identify a person can be sensitive data. Before collecting any recording we will publish a separate notice and ask for your explicit consent, and we will only create a voice model of the person who consents."],
+ ["Changes","We may update this policy. The date above shows the latest version."]]},
+it:{title:"Informativa sulla privacy", upd:"Ultimo aggiornamento", back:"Torna alla home",
+ s:[
+ ["Chi siamo","VoiceSongs è un progetto in fase iniziale gestito da {C} (titolare del trattamento). Contatto: {E}."],
+ ["Quali dati raccogliamo","Solo quelli che ci dai tramite il modulo della lista d'attesa: il tuo indirizzo email, la lingua della pagina che hai usato e il canale da cui arrivi (per esempio un post sui social), così capiamo quali canali funzionano. In questa fase non raccogliamo registrazioni vocali e non raccogliamo consapevolmente dati di minori."],
+ ["Perché e su quale base","Per scriverti quando VoiceSongs sarà disponibile e per capire quali lingue e canali suscitano interesse. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a GDPR). Puoi revocarlo in ogni momento, senza effetto sul trattamento già avvenuto."],
+ ["Chi riceve i dati","I fornitori che gestiscono il modulo e il sito: Tally (modulo della lista d'attesa) e Netlify (hosting del sito), che possono trattare dati anche fuori dall'UE con garanzie adeguate. Non vendiamo i tuoi dati e non li condividiamo per pubblicità."],
+ ["Per quanto tempo li conserviamo","Fino alla tua richiesta di cancellazione, oppure fino a 12 mesi dopo il lancio del prodotto, a seconda di quale evento avviene prima. Se il progetto viene abbandonato, l'elenco viene cancellato."],
+ ["I tuoi diritti","Puoi chiederci accesso, rettifica o cancellazione dei dati, limitazione od opposizione al trattamento, una copia dei dati e la revoca del consenso, scrivendo a {E}. Puoi anche presentare reclamo al Garante per la protezione dei dati personali."],
+ ["Cookie","Questo sito non usa cookie di tracciamento né pixel pubblicitari. Il fornitore del modulo può usare cookie tecnici necessari per mostrare e inviare il modulo."],
+ ["Età","La lista d'attesa è riservata ai maggiorenni (18+)."],
+ ["Dati vocali in futuro","Quando il servizio sarà attivo, ti chiederemo registrazioni della tua voce. Una voce usata per identificare una persona può essere un dato sensibile. Prima di raccogliere qualsiasi registrazione pubblicheremo un'informativa separata e chiederemo il tuo consenso esplicito, e creeremo un modello vocale solo della persona che acconsente."],
+ ["Modifiche","Possiamo aggiornare questa informativa. La data qui sopra indica l'ultima versione."]]},
+es:{title:"Política de privacidad", upd:"Última actualización", back:"Volver al inicio",
+ s:[
+ ["Quiénes somos","VoiceSongs es un proyecto en fase inicial gestionado por {C} (responsable del tratamiento). Contacto: {E}."],
+ ["Qué datos recogemos","Solo los que nos das en el formulario de la lista de espera: tu correo electrónico, el idioma de la página que usaste y el canal desde el que llegaste (por ejemplo, una publicación en redes), para saber qué canales funcionan. En esta fase no recogemos grabaciones de voz ni datos de menores de forma consciente."],
+ ["Para qué y con qué base legal","Para escribirte cuando VoiceSongs esté disponible y para saber qué idiomas y canales despiertan interés. La base legal es tu consentimiento (art. 6.1.a RGPD). Puedes retirarlo en cualquier momento, sin afectar a lo ya realizado."],
+ ["Quién recibe tus datos","Los proveedores que gestionan el formulario y el sitio: Tally (formulario de la lista de espera) y Netlify (alojamiento web), que pueden tratar datos fuera de la UE con garantías adecuadas. No vendemos tus datos ni los compartimos con fines publicitarios."],
+ ["Cuánto tiempo los conservamos","Hasta que pidas su eliminación o hasta 12 meses después del lanzamiento del producto, lo que ocurra antes. Si el proyecto se abandona, la lista se elimina."],
+ ["Tus derechos","Puedes pedirnos acceso, rectificación o supresión de tus datos, limitación u oposición al tratamiento, una copia y retirar tu consentimiento escribiendo a {E}. También puedes presentar una reclamación ante tu autoridad de protección de datos."],
+ ["Cookies","Este sitio no usa cookies de seguimiento ni píxeles publicitarios. El proveedor del formulario puede usar cookies técnicas necesarias para mostrar y enviar el formulario."],
+ ["Edad","La lista de espera es para adultos (mayores de 18 años)."],
+ ["Datos de voz en el futuro","Cuando el servicio esté activo, te pediremos grabaciones de tu voz. Una voz usada para identificar a una persona puede ser un dato sensible. Antes de recoger cualquier grabación publicaremos un aviso aparte y pediremos tu consentimiento explícito, y solo crearemos un modelo de voz de la persona que lo consienta."],
+ ["Cambios","Podemos actualizar esta política. La fecha de arriba indica la última versión."]]},
+zh:{title:"隐私政策", upd:"最后更新", back:"返回首页",
+ s:[
+ ["我们是谁","VoiceSongs 是由 {C}（数据控制者）运营的早期项目。联系方式：{E}。"],
+ ["我们收集哪些数据","仅限你通过等候名单表单提供的信息：你的电子邮箱、你使用的页面语言，以及你来自的渠道（例如某条社交媒体帖子），以便我们了解哪些渠道有效。现阶段我们不收集语音录音，也不会有意收集儿童的数据。"],
+ ["目的和法律依据","在 VoiceSongs 上线时给你发送邮件，并了解哪些语言和渠道受到关注。法律依据是你的同意（GDPR 第 6 条第 1 款 a 项）。你可以随时撤回同意，这不影响此前已进行的处理。"],
+ ["谁会接收你的数据","负责表单和网站运行的服务商：Tally（等候名单表单）和 Netlify（网站托管），它们可能在欧盟以外按适当保障措施处理数据。我们不会出售你的数据，也不会将其用于广告共享。"],
+ ["保存多久","直到你要求删除，或在产品上线后 12 个月内（以先到者为准）。如果项目终止，名单将被删除。"],
+ ["你的权利","你可以写信至 {E}，要求查阅、更正或删除你的数据，要求限制处理或提出异议，获取副本，并撤回同意。你也可以向所在国家的数据保护机构投诉。"],
+ ["Cookie","本网站不使用跟踪 Cookie 或广告像素。表单服务商可能使用显示和提交表单所需的技术性 Cookie。"],
+ ["年龄","等候名单仅限成年人（18 岁以上）。"],
+ ["未来的语音数据","服务上线后，我们会请你提供语音录音。用于识别个人的声音可能属于敏感数据。在收集任何录音之前，我们会另行发布说明并征得你的明确同意，并且只会为同意的本人创建语音模型。"],
+ ["变更","我们可能更新本政策。上方日期表示最新版本。"]]},
+ar:{title:"سياسة الخصوصية", upd:"آخر تحديث", back:"العودة إلى الصفحة الرئيسية",
+ s:[
+ ["من نحن","VoiceSongs مشروع في مرحلته الأولى يديره {C} (المسؤول عن معالجة البيانات). للتواصل: {E}."],
+ ["ما البيانات التي نجمعها","فقط ما تقدمه لنا عبر نموذج قائمة الانتظار: بريدك الإلكتروني، ولغة الصفحة التي استخدمتها، والقناة التي وصلت منها (مثل منشور على وسائل التواصل)، لنعرف أي القنوات تنجح. لا نجمع تسجيلات صوتية في هذه المرحلة، ولا نجمع عن علم بيانات الأطفال."],
+ ["لماذا وعلى أي أساس قانوني","لمراسلتك عند إطلاق VoiceSongs ولمعرفة اللغات والقنوات التي تجذب الاهتمام. الأساس القانوني هو موافقتك (المادة 6(1)(أ) من اللائحة العامة لحماية البيانات). يمكنك سحبها في أي وقت دون أن يؤثر ذلك على ما تم سابقاً."],
+ ["من يتلقى بياناتك","مزودو الخدمة الذين يشغّلون النموذج والموقع: Tally (نموذج قائمة الانتظار) وNetlify (استضافة الموقع)، وقد يعالجون البيانات خارج الاتحاد الأوروبي مع ضمانات مناسبة. لا نبيع بياناتك ولا نشاركها لأغراض إعلانية."],
+ ["مدة الاحتفاظ","حتى تطلب حذفها، أو حتى 12 شهراً بعد إطلاق المنتج، أيهما أقرب. إذا توقف المشروع تُحذف القائمة."],
+ ["حقوقك","يمكنك أن تطلب الوصول إلى بياناتك أو تصحيحها أو حذفها، أو تقييد المعالجة أو الاعتراض عليها، أو الحصول على نسخة، وسحب موافقتك، بمراسلتنا على {E}. ويمكنك أيضاً تقديم شكوى إلى هيئة حماية البيانات في بلدك."],
+ ["ملفات تعريف الارتباط","لا يستخدم هذا الموقع ملفات تتبّع ولا بكسلات إعلانية. قد يستخدم مزود النموذج ملفات تقنية لازمة لعرض النموذج وإرساله."],
+ ["العمر","قائمة الانتظار مخصصة للبالغين (18 عاماً فأكثر)."],
+ ["بيانات الصوت مستقبلاً","عند إطلاق الخدمة سنطلب تسجيلات لصوتك. قد يكون الصوت المستخدم للتعرف على شخص بياناتٍ حساسة. قبل جمع أي تسجيل سننشر إشعاراً منفصلاً ونطلب موافقتك الصريحة، ولن ننشئ نموذجاً صوتياً إلا للشخص الذي يوافق."],
+ ["التعديلات","قد نحدّث هذه السياسة. يشير التاريخ أعلاه إلى أحدث نسخة."]]}
+};
+
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function render(l){
+  if(!P[l]) l="en";
+  const d=P[l];
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  document.title="VoiceSongs - "+d.title;
+  const email='<a href="mailto:'+CONTACT_EMAIL+'">'+CONTACT_EMAIL+'</a>';
+  let c=esc(CONTROLLER_NAME);
+  if(CONTROLLER_ADDRESS) c+=" ("+esc(CONTROLLER_ADDRESS)+")";
+  let h="<h1>"+d.title+"</h1><p class='upd'>"+d.upd+": "+UPDATED+"</p>";
+  d.s.forEach(([t,p])=>{ h+="<h2>"+t+"</h2><p>"+esc(p).replace("{C}",c).replace("{E}",email).replace("{E}",email)+"</p>"; });
+  h+='<p style="margin-top:30px"><a href="index.html?lang='+l+'">&larr; '+d.back+'</a></p>';
+  document.getElementById("content").innerHTML=h;
+  document.getElementById("home").href="index.html?lang="+l;
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.lang)));
+const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+const nv=(navigator.language||"en").slice(0,2).toLowerCase();
+render(P[q]?q:(P[nv]?nv:"en"));
+</script>
+</body>
+</html>
